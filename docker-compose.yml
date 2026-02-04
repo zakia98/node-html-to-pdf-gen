@@ -1,0 +1,15 @@
+services:
+  html-to-pdf:
+    build: .
+    ports:
+      - "3000:3000"
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: 4G
+        reservations:
+          cpus: "4"
+          memory: 2G
+    environment:
+      - NODE_ENV=production

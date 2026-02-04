@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: html-to-pdf-service
+  labels:
+    app: html-to-pdf-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: html-to-pdf-service
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+  # Kubernetes Services use round-robin load balancing by default
+  # when routing traffic to multiple pod endpoints
